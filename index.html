@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>家族の予定表</title>
+<style>
+  body {
+    font-family: "Yu Gothic UI", "Meiryo", sans-serif;
+    background: #fafaf7;
+    color: #333;
+    margin: 24px;
+  }
+  h1 {
+    font-size: 1.5rem;
+    margin: 0 0 4px;
+  }
+  #week-range {
+    color: #666;
+    margin: 0 0 16px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 960px;
+    background: #fff;
+  }
+  th, td {
+    border: 1px solid #ccc;
+    padding: 10px 8px;
+    text-align: center;
+    vertical-align: top;
+    width: 12%;
+  }
+  thead th {
+    background: #eee;
+  }
+  th.person {
+    width: 16%;
+    text-align: left;
+  }
+  .sat { color: #2a5db0; }
+  .sun { color: #c0392b; }
+  th.today {
+    background: #ffe08a;
+  }
+  td.today {
+    outline: 3px solid #f2b705;
+    outline-offset: -3px;
+  }
+  .tsukushi th, .tsukushi td { background: #e3f2fd; }
+  .obaachan th, .obaachan td { background: #ede7f6; }
+  .pochi    th, .pochi    td { background: #fff8e1; }
+  td span {
+    display: block;
+    margin: 2px 0;
+  }
+  .note {
+    color: #888;
+    font-size: 0.85rem;
+    margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+
+<h1>家族の予定表</h1>
+<p id="week-range">今週の予定</p>
+
+<table>
+  <thead>
+    <tr>
+      <th class="person">なまえ</th>
+      <th>月</th>
+      <th>火</th>
+      <th>水</th>
+      <th>木</th>
+      <th>金</th>
+      <th class="sat">土</th>
+      <th class="sun">日</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="tsukushi">
+      <th class="person">つくし</th>
+      <td><span>ピアノ</span></td>
+      <td></td>
+      <td><span>図書館</span></td>
+      <td></td>
+      <td><span>サッカー</span></td>
+      <td><span>友だちと公園</span></td>
+      <td></td>
+    </tr>
+    <tr class="obaachan">
+      <th class="person">おばあちゃん</th>
+      <td></td>
+      <td><span>書道</span></td>
+      <td></td>
+      <td><span>体操教室</span></td>
+      <td></td>
+      <td></td>
+      <td><span>お花の水やり</span></td>
+    </tr>
+    <tr class="pochi">
+      <th class="person">ポチ</th>
+      <td><span>さんぽ</span></td>
+      <td><span>さんぽ</span></td>
+      <td><span>さんぽ</span><span>シャンプー</span></td>
+      <td><span>さんぽ</span></td>
+      <td><span>さんぽ</span></td>
+      <td><span>さんぽ</span><span>ドッグラン</span></td>
+      <td><span>さんぽ</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="note">※ 予定はすべて架空（つくりもの）です。</p>
+
+<script>
+  // ページを開いた日の週（月曜はじまり）の日付を、見出しに入れる
+  (function () {
+    var names = ["月", "火", "水", "木", "金", "土", "日"];
+    var today = new Date();
+    var index = (today.getDay() + 6) % 7; // 月曜=0 … 日曜=6
+    var monday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - index);
+
+    var heads = document.querySelectorAll("thead th");
+    var days = [];
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
+      days.push(d);
+      heads[i + 1].textContent = (d.getMonth() + 1) + "/" + d.getDate() + "（" + names[i] + "）";
+    }
+
+    // 今日の列に色をつける
+    heads[index + 1].classList.add("today");
+    var rows = document.querySelectorAll("tbody tr");
+    for (var r = 0; r < rows.length; r++) {
+      rows[r].querySelectorAll("td")[index].classList.add("today");
+    }
+
+    var first = days[0], last = days[6];
+    document.getElementById("week-range").textContent =
+      first.getFullYear() + "年" + (first.getMonth() + 1) + "月" + first.getDate() + "日 〜 " +
+      (last.getMonth() + 1) + "月" + last.getDate() + "日 の予定";
+  })();
+</script>
+
+</body>
+</html>
